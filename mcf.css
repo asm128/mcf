@@ -1,0 +1,198 @@
+:root {
+  color-scheme: dark;
+  --panel: #101b18;
+  --line: #30483f;
+  --text: #edf6f1;
+  --muted: #a6b9b1;
+  --accent: #78edac;
+  --evidence: #e3b341;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body.profile-home {
+  --desktop-top: 40px;
+  --taskbar-height: 52px;
+  background: #07100e;
+  color: var(--text);
+  font: 15px/1.45 "Segoe UI", Arial, sans-serif;
+}
+
+.model-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1200;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  height: var(--desktop-top);
+  margin: 0;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(9,20,18,.96);
+  font: 13px/1.4 Consolas,monospace;
+}
+.model-header strong { color: var(--accent); }
+#connection-status { overflow: hidden; color: var(--evidence); text-overflow: ellipsis; white-space: nowrap; }
+#connection-status.is-connected { color: var(--accent); }
+#connection-status.is-error { color: #ff8f8f; }
+.model-hint { overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+
+#site-main.sgui-workspace {
+  position: fixed;
+  inset: var(--desktop-top) 0 var(--taskbar-height);
+  display: block;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #07100e;
+  background-image:
+    linear-gradient(rgba(120,237,172,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,237,172,.04) 1px,transparent 1px);
+  background-size: 24px 24px;
+}
+.sgui-window {
+  position: absolute;
+  display: grid;
+  grid-template-rows: 34px minmax(0,1fr);
+  min-width: min(260px,100%);
+  min-height: 108px;
+  max-width: calc(100% - 16px);
+  max-height: calc(100% - 16px);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  resize: both;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(14,29,25,.94);
+  box-shadow: 0 12px 36px #0008;
+  container-type: inline-size;
+}
+.sgui-window.is-active { border-color: var(--accent); }
+.sgui-window.is-minimized { height: 34px !important; min-height: 34px; resize: none; }
+.sgui-window.is-minimized .window-client { display: none !important; }
+.sgui-window.is-maximized { inset: 0 !important; width: auto !important; height: auto !important; max-width: none; max-height: none; border-radius: 0; resize: none; background: #0b1916; }
+.sgui-window.is-closed { display: none; }
+.chat-window { top: 12px; left: 12px; width: min(860px,calc(100% - 24px)); height: calc(100% - 24px); }
+.window-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 7px 0 11px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(9,20,18,.92);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.window-titlebar:active { cursor: grabbing; }
+.window-title { overflow: hidden; color: var(--text); font: 600 14px/1.4 "Segoe UI",sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+.window-tools { display: flex; gap: 3px; }
+.window-control {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--muted);
+  font: 16px/1 "Segoe UI Symbol",sans-serif;
+  cursor: pointer;
+}
+.window-control:hover,.window-control:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+.window-client {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+}
+.viewport-pointer-down iframe { pointer-events: none; }
+
+.chat-client { display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: 10px; overflow: hidden; padding: 10px; }
+.connection-row { display: grid; grid-template-columns: auto minmax(160px,1fr) auto auto; gap: 8px; align-items: center; }
+.connection-row label { color: var(--muted); font: 12px/1.4 Consolas,monospace; }
+.connection-row input,.connection-row button,.chat-compose textarea,.chat-compose button {
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--text);
+  background: var(--panel);
+  font: 13px/1.4 Consolas,monospace;
+}
+.connection-row input:focus,.chat-compose textarea:focus { border-color: var(--accent); outline: none; }
+.connection-row button,.chat-compose button { color: var(--accent); cursor: pointer; }
+.connection-row button:hover,.chat-compose button:hover:not(:disabled) { border-color: var(--accent); }
+.connection-row button:disabled,.chat-compose button:disabled { color: #66776f; cursor: default; }
+.chat-messages { display: flex; min-width: 0; min-height: 0; flex-direction: column; gap: 10px; overflow: auto; padding: 10px; border: 1px solid rgba(72,104,91,.56); background: rgba(7,16,13,.7); }
+.welcome-message { align-self: center; margin: auto; color: var(--muted); text-align: center; }
+.chat-message { max-width: min(90%,860px); padding: 9px 12px; border: 1px solid var(--line); background: rgba(14,29,25,.9); }
+.chat-message[data-role="user"] { align-self: flex-end; border-color: rgba(120,237,172,.45); background: rgba(31,69,54,.58); }
+.chat-message[data-role="assistant"] { align-self: flex-start; }
+.message-role { display: block; margin-bottom: 3px; color: var(--accent); font: 600 11px/1.4 Consolas,monospace; text-transform: uppercase; }
+.message-content { margin: 0; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-compose { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; align-items: end; }
+.chat-compose textarea { width: 100%; min-height: 72px; max-height: 30vh; resize: vertical; font: 15px/1.45 "Segoe UI",sans-serif; }
+.chat-compose button { min-width: 82px; min-height: 42px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.desktop-taskbar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1200;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 4px 8px;
+  border-top: 1px solid var(--line);
+  background: rgba(9,20,18,.92);
+  color: var(--text);
+  font: 14px/1.4 "Segoe UI",sans-serif;
+}
+.taskbar-launchers,.taskbar-windows { display: flex; min-width: 0; align-items: center; gap: 5px; }
+.taskbar-windows { flex: 1; }
+.taskbar-identity { display: flex; justify-self: end; align-items: center; gap: 6px; color: var(--muted); }
+.taskbar-identity .name { color: var(--text); font-weight: 600; }
+.taskbar-window { flex: 0 0 auto; max-width: 220px; height: 32px; padding: 0 12px; overflow: hidden; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); background: transparent; font: inherit; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.taskbar-window:hover,.taskbar-window.is-active { border-color: var(--accent); color: var(--accent); }
+.taskbar-window.is-minimized::before,.taskbar-window.is-closed::before { margin-right: 5px; color: var(--evidence); content: "•"; }
+
+@media (max-width: 760px) {
+  body.profile-home { --desktop-top: 58px; --taskbar-height: 92px; }
+  .model-header { grid-template-columns: minmax(0,1fr); gap: 0; align-content: center; }
+  .model-hint { display: none; }
+  .chat-window { top: 8px; left: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
+  .chat-client { padding: 7px; }
+  .connection-row { grid-template-columns: minmax(0,1fr) auto auto; }
+  .connection-row label { grid-column: 1 / -1; }
+  .connection-row input { grid-column: 1 / -1; }
+  .desktop-taskbar { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .taskbar-windows { width: 100%; }
+  .taskbar-window { flex: 1 1 auto; }
+  .taskbar-identity { justify-self: center; }
+}
+
+@media (max-width: 420px) {
+  .connection-row { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .connection-row label,.connection-row input { grid-column: 1 / -1; }
+  .connection-row button { width: 100%; }
+  .chat-message { max-width: 100%; }
+  .chat-compose { grid-template-columns: minmax(0,1fr); }
+  .chat-compose button { justify-self: end; }
+}
