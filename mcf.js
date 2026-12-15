@@ -1,6 +1,7 @@
 "use strict";
 
-const endpointInput = document.getElementById("api-url");
+const hostInput = document.getElementById("api-host");
+const portInput = document.getElementById("api-port");
 const connectionStatus = document.getElementById("connection-status");
 const modelLabel = document.getElementById("model-label");
 const connectButton = document.getElementById("connect-button");
@@ -30,21 +31,26 @@ const appendMessage = (role, content) => {
   return message.querySelector(".message-content");
 };
 
-endpointInput.addEventListener("input", () => {
+const endpointChanged = () => {
   modelId = "";
   modelLabel.textContent = "Qwen model not loaded";
-  connectionStatus.textContent = "Not connected to this URL";
+  connectionStatus.textContent = "Not connected to this host";
   connectionStatus.className = "";
   updateSendButton();
-});
+};
+
+hostInput.addEventListener("input", endpointChanged);
+portInput.addEventListener("input", endpointChanged);
 
 connectButton.addEventListener("click", async () => {
-  const server = endpointInput.value.trim().replace(/\/+$/, "").replace(/\/v1$/i, "");
-  if(!server) {
-    connectionStatus.textContent = "Enter MELINA's API base URL";
+  const host = hostInput.value.trim();
+  const port = portInput.value.trim();
+  if(!host || !port || !portInput.checkValidity()) {
+    connectionStatus.textContent = "Enter an API host or IP and a valid port";
     connectionStatus.className = "is-error";
     return;
   }
+  const server = "http://" + host + ":" + port;
 
   modelId = "";
   connectButton.disabled = true;
@@ -61,11 +67,11 @@ connectButton.addEventListener("click", async () => {
       throw new Error("The API returned no model ID");
     modelId = data.data[0].id;
     modelLabel.textContent = modelId;
-    connectionStatus.textContent = "Connected to MELINA";
+    connectionStatus.textContent = "Connected to Qwen API";
     connectionStatus.className = "is-connected";
   } catch(error) {
     modelLabel.textContent = "Qwen model not loaded";
-    connectionStatus.textContent = error.message + ". Check the URL, network, and API CORS settings.";
+    connectionStatus.textContent = error.message + ". Check the host, port, network, and API CORS settings.";
     connectionStatus.className = "is-error";
   } finally {
     connectButton.disabled = false;
@@ -99,7 +105,7 @@ chatForm.addEventListener("submit", async event => {
   connectionStatus.className = "";
 
   try {
-    const server = endpointInput.value.trim().replace(/\/+$/, "").replace(/\/v1$/i, "");
+    const server = "http://" + hostInput.value.trim() + ":" + portInput.value.trim();
     const response = await fetch(server + "/v1/chat/completions", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -111,7 +117,7 @@ chatForm.addEventListener("submit", async event => {
     if("string" !== typeof reply) throw new Error("The API response contains no assistant message");
     conversation.push({ role: "assistant", content: reply });
     answer.textContent = reply;
-    connectionStatus.textContent = "Connected to MELINA";
+    connectionStatus.textContent = "Connected to Qwen API";
     connectionStatus.className = "is-connected";
   } catch(error) {
     answer.textContent = error.message;

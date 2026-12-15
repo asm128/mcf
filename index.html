@@ -28,14 +28,16 @@
 
       <div class="window-client chat-client">
         <div class="connection-row">
-          <label for="api-url">API base URL</label>
-          <input id="api-url" type="url" value="http://192.168.1.5:8080" autocomplete="url" spellcheck="false">
+          <label for="api-host">API host or IP</label>
+          <input id="api-host" type="text" value="localhost" placeholder="localhost, a device name, or an IP address" autocomplete="off" spellcheck="false" required>
+          <label for="api-port">Port</label>
+          <input id="api-port" type="number" min="1" max="65535" value="8080" inputmode="numeric" required>
           <button id="connect-button" type="button">Connect</button>
           <button id="clear-button" type="button">Clear chat</button>
         </div>
 
         <div id="messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
-          <p id="welcome-message" class="welcome-message">Connect to MELINA, then send a message to Qwen.</p>
+          <p id="welcome-message" class="welcome-message">Connect to a Qwen API, then send a message.</p>
         </div>
 
         <form id="chat-form" class="chat-compose">
